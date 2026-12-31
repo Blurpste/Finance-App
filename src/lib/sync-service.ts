@@ -96,10 +96,17 @@ export async function runSync(
   }
 
   const startedAt = options.nowIso ?? new Date().toISOString();
+  const previousUid = getLastImapUid(db);
+
+  // Validate IMAP credentials before acquiring the lock or creating a failed
+  // sync_runs row so offline setups get a clean 400 response.
+  const connector =
+    options.connector ??
+    createGmailImapConnector(readGmailImapConfigFromEnv(), previousUid);
+
   lock.running = true;
   lock.startedAt = startedAt;
 
-  const previousUid = getLastImapUid(db);
   const runRow = db
     .insert(syncRuns)
     .values({
@@ -114,9 +121,6 @@ export async function runSync(
   const syncRunId = runRow.id;
 
   try {
-    const connector =
-      options.connector ??
-      createGmailImapConnector(readGmailImapConfigFromEnv(), previousUid);
     const provider = options.provider ?? createOptionalLlmProviderFromEnv();
 
     const fetched = await connector.fetchNew();

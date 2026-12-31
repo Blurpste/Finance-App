@@ -26,6 +26,7 @@ tests/fixtures/real/
 *.csv
 *.qfx
 *.ofx
+!examples/*.csv
 
 # Local agent instructions & machine-specific launcher scripts/logs
 AGENTS.md
