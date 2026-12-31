@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized AFCU POS debit purchase alert fixture (> $0.01) on Classic Checking",
+  "email": {
+    "id": "<afcu-pos-001@alerts.americafirst.com>",
+    "imapUid": 101,
+    "fromAddress": "America First Credit Union <alerts@americafirst.com>",
+    "subject": "POS Transaction Alert - Classic Checking",
+    "receivedAt": "2026-12-15T18:42:10Z",
+    "bodyText": "America First Alert\nA POS transaction greater than $0.01 has occurred.\nAccount: CLASSIC CHECKING (XXXX1234)\nAmount: $40.00\nMerchant: BISTRO ON MAIN SALT LAKE UT\nDate: 12/15/2026 11:42 AM MST"
+  },
+  "expected": [
+    {
+      "accountId": "afcu_classic_checking",
+      "institution": "afcu",
+      "amountCents": -4000,
+      "status": "pending",
+      "alertType": "pos",
+      "isTransfer": false,
+      "rawDescription": "BISTRO ON MAIN SALT LAKE UT"
+    }
+  ]
+}

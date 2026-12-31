@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized Capital One payment received / credit posted fixture",
+  "email": {
+    "id": "<capone-pmt-001@notification.capitalone.com>",
+    "imapUid": 107,
+    "fromAddress": "Capital One <capitalone@notification.capitalone.com>",
+    "subject": "Your payment has posted to your account",
+    "receivedAt": "2026-12-17T12:00:00Z",
+    "bodyText": "Thank you! Your payment has posted to your Capital One credit card ending in 9876.\nPayment Amount: $500.00\nPosted Date: December 17, 2026"
+  },
+  "expected": [
+    {
+      "accountId": "capone_credit_card",
+      "institution": "capital_one",
+      "amountCents": 50000,
+      "status": "posted",
+      "alertType": "card_payment",
+      "isTransfer": false,
+      "rawDescription": "CAPITAL ONE PAYMENT RECEIVED"
+    }
+  ]
+}

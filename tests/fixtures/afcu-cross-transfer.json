@@ -1,0 +1,31 @@
+{
+  "description": "Anonymized AFCU cross-account transfer alert fixture (Classic Checking -> Share Savings)",
+  "email": {
+    "id": "<afcu-xfer-001@alerts.americafirst.com>",
+    "imapUid": 105,
+    "fromAddress": "America First Credit Union <alerts@americafirst.com>",
+    "subject": "Transfer Completed - America First",
+    "receivedAt": "2026-12-19T16:20:00Z",
+    "bodyText": "America First Alert\nA transfer has been completed between your accounts.\nFrom Account: CLASSIC CHECKING (XXXX1234)\nTo Account: SHARE SAVINGS (XXXX5678)\nAmount: $200.00\nDate: 12/19/2026"
+  },
+  "expected": [
+    {
+      "accountId": "afcu_classic_checking",
+      "institution": "afcu",
+      "amountCents": -20000,
+      "status": "posted",
+      "alertType": "cross_transfer",
+      "isTransfer": true,
+      "rawDescription": "Transfer CLASSIC CHECKING to SHARE SAVINGS"
+    },
+    {
+      "accountId": "afcu_share_savings",
+      "institution": "afcu",
+      "amountCents": 20000,
+      "status": "posted",
+      "alertType": "cross_transfer",
+      "isTransfer": true,
+      "rawDescription": "Transfer CLASSIC CHECKING to SHARE SAVINGS"
+    }
+  ]
+}

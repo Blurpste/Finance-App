@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized AFCU ACH debit alert fixture (Capital One autopay) on Classic Checking",
+  "email": {
+    "id": "<afcu-ach-001@alerts.americafirst.com>",
+    "imapUid": 102,
+    "fromAddress": "America First Credit Union <alerts@americafirst.com>",
+    "subject": "ACH Transaction Alert - Classic Checking",
+    "receivedAt": "2026-12-16T14:05:00Z",
+    "bodyText": "America First Alert\nAn ACH withdrawal greater than $0.01 has posted to your account.\nAccount: CLASSIC CHECKING (XXXX1234)\nAmount: $500.00\nDescription: CAPITAL ONE CRCARDPMT 0000123456\nDate: 12/16/2026"
+  },
+  "expected": [
+    {
+      "accountId": "afcu_classic_checking",
+      "institution": "afcu",
+      "amountCents": -50000,
+      "status": "posted",
+      "alertType": "ach",
+      "isTransfer": false,
+      "rawDescription": "CAPITAL ONE CRCARDPMT 0000123456"
+    }
+  ]
+}

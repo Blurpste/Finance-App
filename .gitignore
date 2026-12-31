@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Environment & secrets (never commit)
+.env*
+!.env.example
+
+# Local SQLite database directory and files (never commit)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Real bank emails & private statement exports (never commit)
+tests/fixtures/real/
+*.eml
+*.csv
+*.qfx
+*.ofx
+
+# Local agent instructions & machine-specific launcher scripts/logs
+AGENTS.md
+start-fin-app.cmd
+start-fin-app.ps1
+stop-fin-app.ps1
+*.vbs
+*.log
+
+# Testing & debug
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

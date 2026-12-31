@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized Capital One instant purchase notification fixture",
+  "email": {
+    "id": "<capone-purch-001@notification.capitalone.com>",
+    "imapUid": 106,
+    "fromAddress": "Capital One <capitalone@notification.capitalone.com>",
+    "subject": "A new transaction was charged to your account",
+    "receivedAt": "2026-12-19T22:10:05Z",
+    "bodyText": "As requested, we're letting you know that a purchase was authorized on your card ending in 9876.\nMerchant: TRADER JOE S #123 SALT LAKE UT\nAmount: $84.37\nDate: December 19, 2026"
+  },
+  "expected": [
+    {
+      "accountId": "capone_credit_card",
+      "institution": "capital_one",
+      "amountCents": -8437,
+      "status": "pending",
+      "alertType": "card_purchase",
+      "isTransfer": false,
+      "rawDescription": "TRADER JOE S #123 SALT LAKE UT"
+    }
+  ]
+}

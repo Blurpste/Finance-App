@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized AFCU direct deposit alert fixture on Classic Checking",
+  "email": {
+    "id": "<afcu-dd-001@alerts.americafirst.com>",
+    "imapUid": 104,
+    "fromAddress": "America First Credit Union <alerts@americafirst.com>",
+    "subject": "Direct Deposit Alert - Classic Checking",
+    "receivedAt": "2026-12-18T13:00:00Z",
+    "bodyText": "America First Alert\nA direct deposit greater than $0.01 has been posted to your account.\nAccount: CLASSIC CHECKING (XXXX1234)\nAmount: $1,850.25\nDescription: ACME CORP PAYROLL PPD\nDate: 12/18/2026"
+  },
+  "expected": [
+    {
+      "accountId": "afcu_classic_checking",
+      "institution": "afcu",
+      "amountCents": 185025,
+      "status": "posted",
+      "alertType": "direct_deposit",
+      "isTransfer": false,
+      "rawDescription": "ACME CORP PAYROLL PPD"
+    }
+  ]
+}

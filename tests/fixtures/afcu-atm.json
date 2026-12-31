@@ -1,0 +1,22 @@
+{
+  "description": "Anonymized AFCU ATM withdrawal alert fixture on Classic Checking",
+  "email": {
+    "id": "<afcu-atm-001@alerts.americafirst.com>",
+    "imapUid": 103,
+    "fromAddress": "America First Credit Union <alerts@americafirst.com>",
+    "subject": "ATM Withdrawal Alert - Classic Checking",
+    "receivedAt": "2026-12-17T20:15:30Z",
+    "bodyText": "America First Alert\nAn ATM withdrawal has occurred on your account.\nAccount: CLASSIC CHECKING (XXXX1234)\nAmount: $60.00\nLocation: AFCU BRANCH ATM #42 PROVO UT\nDate: 12/17/2026"
+  },
+  "expected": [
+    {
+      "accountId": "afcu_classic_checking",
+      "institution": "afcu",
+      "amountCents": -6000,
+      "status": "posted",
+      "alertType": "atm",
+      "isTransfer": false,
+      "rawDescription": "AFCU BRANCH ATM #42 PROVO UT"
+    }
+  ]
+}
